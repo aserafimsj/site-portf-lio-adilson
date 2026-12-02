@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/inter-tight';
+
+/* -------------------------------------------------------------------
+   Identidade visual
+   Preto quente de sala de cinema, papel off-white e uma única luz
+   âmbar (luz de palco), usada com parcimônia.
+   ------------------------------------------------------------------- */
+@theme {
+  --color-tinta: #0c0b0a;
+  --color-carvao: #161412;
+  --color-grafite: #1f1c19;
+  --color-papel: #f2eee6;
+  --color-nevoa: #a8a297;
+  --color-cinza: #6f6a62;
+  --color-luz: #d8b27a;
+
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-tinta);
+    color: var(--color-papel);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-tinta);
+    overflow-x: clip;
+  }
+  ::selection { background: var(--color-luz); color: var(--color-tinta); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-luz);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  section[id] { scroll-margin-top: 4.5rem; }
+  img { max-width: 100%; }
+  dialog { color: inherit; }
+}
+
+/* Grão de película sobre a página inteira (estático, leve) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  /* Rótulo pequeno em caixa alta, espaçado */
+  .rotulo {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0 1.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border: 1px solid currentColor;
+    transition: background-color 0.4s var(--ease-cine), color 0.4s var(--ease-cine), border-color 0.4s var(--ease-cine);
+  }
+  .botao--cheio { background: var(--color-papel); color: var(--color-tinta); border-color: var(--color-papel); }
+  .botao--cheio:hover { background: var(--color-luz); border-color: var(--color-luz); }
+  .botao--vazio { color: var(--color-papel); border-color: color-mix(in oklab, var(--color-papel) 40%, transparent); }
+  .botao--vazio:hover { border-color: var(--color-papel); background: color-mix(in oklab, var(--color-papel) 8%, transparent); }
+
+  /* Link com sublinhado que cresce */
+  .sublinha {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+    transition: background-size 0.5s var(--ease-cine);
+  }
+  .sublinha:hover, .sublinha:focus-visible { background-size: 100% 1px; }
+
+  /* Espaço reservado: luz de palco + marcas de enquadramento de câmera */
+  .reservado {
+    position: relative;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgb(216 178 122 / 0.13), transparent 70%),
+      linear-gradient(180deg, var(--color-grafite), var(--color-carvao));
+    overflow: hidden;
+  }
+  .reservado__marcas::before,
+  .reservado__marcas::after,
+  .reservado__marcas > i::before,
+  .reservado__marcas > i::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: rgb(242 238 230 / 0.35);
+    border-style: solid;
+  }
+  .reservado__marcas::before { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+  .reservado__marcas::after { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
+  .reservado__marcas > i::before { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
+  .reservado__marcas > i::after { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+}
+
+/* Linhas do título do hero (blocos, com máscara para a animação) */
+.entrada-linha { display: block; overflow: hidden; padding-bottom: 0.04em; }
+.entrada-linha > span { display: block; }
+
+/* Entrada discreta dos elementos ao rolar */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-revelar] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 1s var(--ease-cine), transform 1s var(--ease-cine);
+    transition-delay: var(--atraso, 0ms);
+  }
+  .js [data-revelar].visivel { opacity: 1; transform: none; }
+
+  .entrada-linha > span {
+    display: block;
+    animation: subir 1.3s var(--ease-cine) both;
+    animation-delay: var(--atraso, 0ms);
+  }
+  .entrada-fade { animation: aparecer 1.4s var(--ease-cine) both; animation-delay: var(--atraso, 0ms); }
+  .entrada-foto { animation: revelar-foto 1.8s var(--ease-cine) both; }
+}
+@keyframes subir { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes revelar-foto { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+
+/* Lightbox */
+dialog.lightbox::backdrop { background: rgb(8 7 6 / 0.96); }
+dialog.lightbox[open] { animation: aparecer 0.35s var(--ease-cine); }
