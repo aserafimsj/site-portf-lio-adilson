@@ -28,7 +28,19 @@ export const categoriasVideo = [
 ]
 
 export const videos = [
-  // Nenhum vídeo cadastrado ainda. Adicione aqui.
+  {
+    titulo: 'Vídeo de apresentação',
+    categoria: 'Apresentação',
+    descricao: 'Apresentação pessoal para casting.',
+    link: 'https://www.youtube.com/watch?v=P5an5b91aE4',
+    capa: '/videos/capa-apresentacao.jpg',
+  },
+  {
+    titulo: 'Monólogo',
+    categoria: 'Monólogo',
+    descricao: 'Trabalho de interpretação.',
+    link: 'https://www.youtube.com/watch?v=hILb2RjTN78',
+  },
 ]
 
 /* Espaços reservados mostrados SOMENTE no modo rascunho (perfil.modoRascunho).

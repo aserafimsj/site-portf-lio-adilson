@@ -26,7 +26,13 @@
    ===================================================================== */
 
 export const legendas = {
-  // 'nome-do-arquivo.jpg': 'Descrição da foto',
+  '01-sorriso-jaqueta.jpg': 'Headshot sorrindo, jaqueta marrom e camiseta branca',
+  '02-sorriso-camisa-branca.jpg': 'Headshot sorrindo, camisa branca',
+  '03-olhar-lateral.jpg': 'Retrato com olhar lateral, jaqueta marrom',
+  '01-banqueta-camisa-branca.jpg': 'Corpo inteiro, sentado em banqueta, camisa branca',
+  '02-banqueta-jaqueta.jpg': 'Sentado em banqueta, jaqueta marrom, olhar lateral',
+  'adilson-serafim-hero.jpg': 'Retrato com olhar lateral, jaqueta marrom',
+  'adilson-serafim-sobre.jpg': 'Corpo inteiro, sentado em banqueta, camisa branca',
 }
 
 export const categoriasFoto = [
@@ -36,8 +42,7 @@ export const categoriasFoto = [
   { id: 'lifestyle', nome: 'Lifestyle', descricao: 'Naturalidade e versatilidade.' },
 ]
 
-/* Ponto de foco das fotos que preenchem uma área fixa (hero e sobre).
+/* Ponto de foco da foto do hero, que preenche uma área fixa.
    Ex.: '50% 20%' mantém o rosto quando a foto for mais alta que a área.
    (A galeria nunca corta: ela mostra a foto inteira.) */
-export const focoHero = '50% 25%'
-export const focoSobre = '50% 30%'
+export const focoHero = '50% 22%'

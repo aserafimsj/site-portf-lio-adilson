@@ -36,4 +36,8 @@ export function textoAlternativo(foto) {
 
 export const fotoHero = todas.find((f) => f.pasta === 'hero') || null
 export const fotoSobre = todas.find((f) => f.pasta === 'sobre') || null
-export const galeria = todas.filter((f) => nomeCategoria[f.pasta])
+const ordemCategoria = Object.fromEntries(categoriasFoto.map((c, i) => [c.id, i]))
+// Galeria agrupada na ordem das categorias (headshots primeiro), depois pelo nome do arquivo
+export const galeria = todas
+  .filter((f) => nomeCategoria[f.pasta])
+  .sort((a, b) => ordemCategoria[a.pasta] - ordemCategoria[b.pasta])

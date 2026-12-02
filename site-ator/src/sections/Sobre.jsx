@@ -1,5 +1,4 @@
 import { perfil } from '../data/perfil.js'
-import { focoSobre } from '../data/fotos.js'
 import { fotoSobre } from '../lib/fotos.js'
 import Foto from '../components/Foto.jsx'
 import Reservado from '../components/Reservado.jsx'
@@ -11,13 +10,13 @@ export default function Sobre({ numero }) {
       <div className="grid gap-12 md:grid-cols-12 md:gap-10">
         {temFoto && (
           <div className="md:col-span-5 md:row-span-2" data-revelar>
-            <div className="relative aspect-[4/5] overflow-hidden">
-              {fotoSobre ? (
-                <Foto foto={fotoSobre} preencher foco={focoSobre} sizes="(min-width: 768px) 40vw, 100vw" />
-              ) : (
-                <Reservado titulo="Foto da seção Sobre" detalhe="fotos/sobre/" className="size-full" />
-              )}
-            </div>
+            {fotoSobre ? (
+              <div className="relative overflow-hidden bg-carvao">
+                <Foto foto={fotoSobre} sizes="(min-width: 768px) 40vw, 100vw" />
+              </div>
+            ) : (
+              <Reservado titulo="Foto da seção Sobre" detalhe="fotos/sobre/" proporcao="4 / 5" />
+            )}
             <p className="rotulo mt-4 text-nevoa">{perfil.nome}{perfil.nomeArtistico && ` · ${perfil.nomeArtistico}`}</p>
           </div>
         )}

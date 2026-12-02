@@ -73,7 +73,16 @@ export default function Videos({ numero }) {
           </article>
         )}
 
-        {resto.length > 0 && (
+        {resto.length === 1 && (
+          <article className="mt-16 grid gap-6 md:mt-24 md:grid-cols-12 md:items-end md:gap-10" data-revelar>
+            <div className="md:col-span-7">
+              {reservado ? <Reservado titulo={resto[0].titulo} proporcao="16 / 9" /> : <Video video={resto[0]} />}
+            </div>
+            <div className="md:col-span-5 [&>div]:mt-0"><Legenda v={resto[0]} /></div>
+          </article>
+        )}
+
+        {resto.length > 1 && (
           <div className="mt-16 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 md:mt-24">
             {resto.map((v, i) => (
               <article key={(v.link || v.arquivo || v.titulo) + i} data-revelar style={{ '--atraso': `${(i % 3) * 100}ms` }}>

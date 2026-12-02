@@ -69,15 +69,29 @@ export default function Video({ video, grande = false, prioridade = false }) {
             />
           )}
           <span className="absolute inset-0 bg-gradient-to-t from-tinta/85 via-tinta/10 to-transparent" aria-hidden="true" />
-          <span
-            className={
-              'absolute grid place-items-center rounded-full border border-papel/60 bg-tinta/30 text-papel backdrop-blur-sm transition duration-500 group-hover:scale-110 group-hover:border-luz group-hover:text-luz ' +
-              (grande ? 'left-1/2 top-1/2 size-20 -translate-x-1/2 -translate-y-1/2 md:size-24' : 'bottom-4 right-4 size-12')
-            }
-            aria-hidden="true"
-          >
-            <Play className={grande ? 'ml-1 size-7' : 'ml-0.5 size-5'} />
-          </span>
+          {capaFalhou && (
+            <span className="reservado absolute inset-0 grid place-items-center p-6 text-center" aria-hidden="true">
+              <span className="font-serif text-2xl text-papel/80 md:text-3xl">{video.titulo}</span>
+            </span>
+          )}
+          {grande ? (
+            <span
+              className="absolute bottom-4 left-4 flex items-center gap-3 rounded-full border border-papel/50 bg-tinta/40 py-2 pl-2 pr-5 text-papel backdrop-blur-sm transition duration-500 group-hover:border-luz group-hover:text-luz md:bottom-8 md:left-8"
+              aria-hidden="true"
+            >
+              <span className="grid size-10 place-items-center rounded-full bg-papel text-tinta transition-colors duration-500 group-hover:bg-luz md:size-12">
+                <Play className="ml-0.5 size-5" />
+              </span>
+              <span className="rotulo">Assistir</span>
+            </span>
+          ) : (
+            <span
+              className="absolute bottom-4 right-4 grid size-12 place-items-center rounded-full border border-papel/60 bg-tinta/30 text-papel backdrop-blur-sm transition duration-500 group-hover:scale-110 group-hover:border-luz group-hover:text-luz"
+              aria-hidden="true"
+            >
+              <Play className="ml-0.5 size-5" />
+            </span>
+          )}
         </button>
       )}
     </div>
