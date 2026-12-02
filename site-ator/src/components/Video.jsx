@@ -7,6 +7,8 @@ import { Play } from './Icones.jsx'
 export default function Video({ video, grande = false, prioridade = false }) {
   const [tocando, setTocando] = useState(false)
   const [capaFalhou, setCapaFalhou] = useState(false)
+  // Caminhos de /public funcionam também quando o site não está na raiz do domínio
+  const doPublic = (c) => (c && c.startsWith('/') ? import.meta.env.BASE_URL + c.slice(1) : c)
   const info = lerVideo(video.link)
   const vertical = video.vertical ?? info?.vertical
   const proporcao = vertical ? '9 / 16' : '16 / 9'
@@ -15,8 +17,8 @@ export default function Video({ video, grande = false, prioridade = false }) {
   if (video.arquivo) {
     return (
       <div className="relative overflow-hidden bg-carvao" style={{ aspectRatio: proporcao }}>
-        <video className="size-full object-contain" controls playsInline preload="metadata" poster={video.capa || undefined}>
-          <source src={video.arquivo} />
+        <video className="size-full object-contain" controls playsInline preload="metadata" poster={doPublic(video.capa) || undefined}>
+          <source src={doPublic(video.arquivo)} />
           Seu navegador não reproduz este vídeo. <a href={video.arquivo}>Baixar o vídeo</a>.
         </video>
       </div>
@@ -25,7 +27,7 @@ export default function Video({ video, grande = false, prioridade = false }) {
   if (!info) return null
 
   const capa =
-    video.capa ||
+    doPublic(video.capa) ||
     (info.tipo === 'youtube'
       ? `https://i.ytimg.com/vi/${info.id}/${grande ? 'maxresdefault' : 'hqdefault'}.jpg`
       : `https://vumbnail.com/${info.id}.jpg`)
