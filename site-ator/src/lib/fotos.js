@@ -41,3 +41,8 @@ const ordemCategoria = Object.fromEntries(categoriasFoto.map((c, i) => [c.id, i]
 export const galeria = todas
   .filter((f) => nomeCategoria[f.pasta])
   .sort((a, b) => ordemCategoria[a.pasta] - ordemCategoria[b.pasta])
+
+// Busca uma foto pelo nome do arquivo (usado nos trabalhos). Prefere a da galeria.
+export function fotoPorArquivo(nome) {
+  return galeria.find((f) => f.arquivo === nome) || todas.find((f) => f.arquivo === nome) || null
+}

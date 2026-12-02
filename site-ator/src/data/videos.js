@@ -20,7 +20,7 @@
 export const categoriasVideo = [
   'Demo reel',
   'Apresentação',
-  'Monólogo',
+  'Interpretação',
   'Cena',
   'Stand-up',
   'Publicidade',
@@ -37,8 +37,8 @@ export const videos = [
   },
   {
     titulo: 'Monólogo',
-    categoria: 'Monólogo',
-    descricao: 'Trabalho de interpretação.',
+    categoria: 'Interpretação',
+    descricao: 'Monólogo gravado.',
     link: 'https://www.youtube.com/watch?v=hILb2RjTN78',
   },
 ]
@@ -48,6 +48,6 @@ export const videos = [
 export const videosReservados = [
   { categoria: 'Demo reel', titulo: 'Demo reel', descricao: 'Vídeo principal com os melhores trechos.' },
   { categoria: 'Apresentação', titulo: 'Vídeo de apresentação', descricao: 'Apresentação pessoal para casting.' },
-  { categoria: 'Monólogo', titulo: 'Monólogo', descricao: 'Interpretação dramática ou cômica.' },
+  { categoria: 'Interpretação', titulo: 'Monólogo', descricao: 'Interpretação dramática ou cômica.' },
   { categoria: 'Cena', titulo: 'Cena de atuação', descricao: 'Trecho de cena ou exercício gravado.' },
 ]

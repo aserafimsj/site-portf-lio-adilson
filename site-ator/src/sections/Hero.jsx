@@ -13,7 +13,7 @@ export default function Hero({ primeiraSecao }) {
   return (
     <section id="inicio" aria-labelledby="titulo-hero" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
       {/* Foto */}
-      <div className="relative -z-10 h-[64svh] min-h-[22rem] lg:absolute lg:inset-0 lg:left-[38%] lg:h-auto">
+      <div className="relative -z-10 overflow-hidden h-[64svh] min-h-[22rem] lg:absolute lg:inset-0 lg:left-[38%] lg:h-auto">
         {fotoHero ? (
           <div className="entrada-foto size-full">
             <Foto foto={fotoHero} preencher foco={focoHero} prioridade sizes="(min-width: 1024px) 62vw, 100vw" />

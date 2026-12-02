@@ -31,6 +31,11 @@ export const legendas = {
   '03-olhar-lateral.jpg': 'Retrato com olhar lateral, jaqueta marrom',
   '01-banqueta-camisa-branca.jpg': 'Corpo inteiro, sentado em banqueta, camisa branca',
   '02-banqueta-jaqueta.jpg': 'Sentado em banqueta, jaqueta marrom, olhar lateral',
+  '01-wicked-magico-de-oz-retrato.jpg': 'Wicked — como o Mágico de Oz, retrato do personagem',
+  '02-wicked-magico-de-oz-em-cena.webp': 'Wicked — como o Mágico de Oz, em cena',
+  '03-wicked-em-cena-com-elenco.webp': 'Wicked — como o Mágico de Oz, em cena com o elenco',
+  '04-wicked-no-palco.webp': 'Wicked — como o Mágico de Oz, no palco com o elenco',
+  '05-wicked-ensaio-fotografico.jpg': 'Wicked — como o Mágico de Oz, ensaio fotográfico com o elenco',
   'adilson-serafim-hero.jpg': 'Retrato com olhar lateral, jaqueta marrom',
   'adilson-serafim-sobre.jpg': 'Corpo inteiro, sentado em banqueta, camisa branca',
 }

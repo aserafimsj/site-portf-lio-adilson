@@ -25,7 +25,7 @@ export default function Galeria({ numero }) {
   return (
     <section id="fotos" aria-labelledby="titulo-fotos" className="mx-auto max-w-[1500px] px-5 py-24 md:px-10 md:py-40">
       <CabecalhoSecao numero={numero} rotulo="Galeria" titulo={<>Retratos <em>&amp; expressões.</em></>} id="titulo-fotos">
-        Headshots, estúdio, palco e lifestyle. Toque em uma foto para ampliar.
+        {abas.map((c) => c.nome).join(', ')}. Toque em uma foto para ampliar.
       </CabecalhoSecao>
 
       {abas.length > 1 && (

@@ -14,7 +14,7 @@ export const perfil = {
      false → esconde tudo o que ainda não foi preenchido. Use `false`
              quando for mandar o link para produtores e agências.
      ------------------------------------------------------------------- */
-  modoRascunho: true,
+  modoRascunho: false,
 
   nome: 'Adilson Serafim',
   nomeArtistico: 'Dídi Duarte',
@@ -37,13 +37,13 @@ export const perfil = {
   ficha: [
     { rotulo: 'Nome', valor: 'Adilson Serafim' },
     { rotulo: 'Nome artístico', valor: 'Dídi Duarte' },
-    { rotulo: 'Idade', valor: '' },
-    { rotulo: 'Altura', valor: '' },
-    { rotulo: 'Manequim', valor: '' },
-    { rotulo: 'Calçado', valor: '' },
-    { rotulo: 'Cidade', valor: 'São Paulo – SP' },
+    { rotulo: 'Idade', valor: '30 anos' },
+    { rotulo: 'Altura', valor: '1,78 m' },
+    { rotulo: 'Manequim', valor: '' }, // a confirmar — vazio fica oculto
+    { rotulo: 'Calçado', valor: '44' },
+    { rotulo: 'Cidade', valor: 'São Paulo – SP, Brasil' },
     { rotulo: 'Idiomas', valor: '' },
-    { rotulo: 'DRT', valor: '' },
+    { rotulo: 'DRT', valor: 'Em andamento' }, // trocar pelo número quando o registro sair
   ],
 
   habilidades: [
@@ -61,11 +61,11 @@ export const perfil = {
      instagram / tiktok: só o @usuario, sem o link. Ex.: 'issoeadilson'
      ------------------------------------------------------------------- */
   contato: {
-    whatsapp: '',
+    whatsapp: '5511975999561',
     mensagemWhatsapp: 'Olá, Adilson! Vi seu portfólio e gostaria de falar sobre um trabalho.',
-    email: 'aserafimjr@hotmail.com',
+    email: '', // e-mail profissional: preencher quando definir
     instagram: 'issoeadilson',
-    tiktok: '',
+    tiktok: 'issoeadilson',
   },
 
   contatoTitulo: 'Vamos contar uma história juntos?',
@@ -75,6 +75,8 @@ export const perfil = {
   /* -------------------------------------------------------------------
      SEO / COMPARTILHAMENTO (prévia do link no WhatsApp, Instagram etc.)
      url: endereço final do site, quando publicado. Ex.: 'https://adilsonserafim.com.br'
+          Enquanto estiver vazio, na Vercel o site usa sozinho o endereço
+          de produção do projeto (ex.: https://nome-do-projeto.vercel.app).
      imagemCompartilhamento: arquivo dentro de /public (1200×630 px)
      ------------------------------------------------------------------- */
   seo: {

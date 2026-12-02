@@ -11,11 +11,15 @@
      local: 'Teatro, casa de comédia, produtora ou marca',
      descricao: 'Uma ou duas frases.',
      link: 'https://www.youtube.com/watch?v=XXXXXXXXXXX', // vídeo (opcional)
+     fotos: ['01-foto.jpg', '02-foto.jpg'], // fotos da galeria (opcional)
    },
 
+   `fotos` usa o nome de arquivos que já estão em /fotos (qualquer pasta).
+   Elas aparecem em uma faixa clicável dentro do trabalho.
+
+   Área sem itens não aparece no site (só no modo rascunho).
    IMPORTANTE: em "Publicidade", cadastre apenas campanhas das quais você
-   realmente participou. Sem itens, a área mostra só um aviso discreto de
-   disponibilidade — nenhum trabalho é simulado.
+   realmente participou.
    ===================================================================== */
 
 export const areas = [
@@ -23,7 +27,22 @@ export const areas = [
     id: 'teatro',
     nome: 'Teatro',
     descricao: 'Espetáculos, musicais e trabalhos cênicos.',
-    itens: [],
+    itens: [
+      {
+        titulo: 'Wicked',
+        papel: 'Mágico de Oz',
+        ano: '',
+        local: '',
+        descricao: '',
+        fotos: [
+          '01-wicked-magico-de-oz-retrato.jpg',
+          '02-wicked-magico-de-oz-em-cena.webp',
+          '03-wicked-em-cena-com-elenco.webp',
+          '04-wicked-no-palco.webp',
+          '05-wicked-ensaio-fotografico.jpg',
+        ],
+      },
+    ],
   },
   {
     id: 'standup',
@@ -42,7 +61,5 @@ export const areas = [
     nome: 'Publicidade',
     descricao: 'Comerciais e campanhas.',
     itens: [],
-    // Texto mostrado (sempre) enquanto não houver campanhas cadastradas:
-    vazio: 'Disponível para campanhas publicitárias e comerciais.',
   },
 ]

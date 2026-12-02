@@ -13,14 +13,15 @@ import Rodape from './sections/Rodape.jsx'
 
 const r = perfil.modoRascunho
 
-/* Ordem das seções. Seção sem material some sozinha (fora do rascunho),
-   e a numeração e o menu se ajustam. */
+/* Seção sem material some sozinha (fora do rascunho); numeração e menu se ajustam. */
+/* Ordem pensada para casting: rosto (hero) → perfil físico (sobre + ficha)
+   → apresentação e interpretação (vídeos) → fotos → experiência → contato. */
 const SECOES = [
   { id: 'sobre', nome: 'Sobre', Componente: Sobre, ativa: true },
+  { id: 'ficha', nome: 'Ficha', Componente: Ficha, ativa: true },
   { id: 'videos', nome: 'Vídeos', Componente: Videos, ativa: temVideos || r },
   { id: 'fotos', nome: 'Fotos', Componente: Galeria, ativa: temFotos || r },
   { id: 'trabalhos', nome: 'Trabalhos', Componente: Trabalhos, ativa: temTrabalhos || r },
-  { id: 'ficha', nome: 'Ficha', Componente: Ficha, ativa: true },
   { id: 'contato', nome: 'Contato', Componente: Contato, ativa: true },
 ].filter((s) => s.ativa)
 
@@ -42,6 +43,10 @@ export default function App() {
       { rootMargin: '0px 0px -8% 0px', threshold: 0.01 },
     )
     document.querySelectorAll('[data-revelar]').forEach((el) => obs.observe(el))
+
+    // Link direto para uma seção (ex.: site.com/#ficha enviado pelo WhatsApp)
+    const alvo = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    if (alvo) requestAnimationFrame(() => alvo.scrollIntoView())
     return () => obs.disconnect()
   }, [])
 

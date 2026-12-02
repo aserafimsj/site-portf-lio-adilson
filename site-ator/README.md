@@ -65,8 +65,22 @@ Em `src/data/trabalhos.js`, dentro de `itens` da área certa:
   descricao: 'Uma frase.', link: 'https://youtu.be/XXXXXXXXXXX' },
 ```
 
-Só o que for preenchido aparece. Em **Publicidade**, cadastre apenas campanhas reais. Sem
-itens, a área mostra só "Disponível para campanhas publicitárias e comerciais."
+Só o que for preenchido aparece. Área sem trabalhos (ex.: Stand-up, Publicidade) fica oculta até
+receber o primeiro item. Em **Publicidade**, cadastre apenas campanhas reais.
+
+Para mostrar fotos dentro de um trabalho (como em Wicked), coloque as fotos em `fotos/performance/`
+e liste os nomes dos arquivos no campo `fotos` do trabalho:
+
+```js
+fotos: ['01-wicked-magico-de-oz-retrato.jpg', '02-wicked-magico-de-oz-em-cena.webp'],
+```
+
+Elas aparecem numa faixa clicável que abre a visualização ampliada.
+
+### Vídeos de stand-up
+
+Adicione em `src/data/videos.js` com `categoria: 'Stand-up'` (dá para filtrar por categoria quando
+houver mais de 4 vídeos) e/ou em `src/data/trabalhos.js`, na área `standup`, com o `link` do vídeo.
 
 ---
 
@@ -83,17 +97,24 @@ Nenhum conteúdo fictício é exibido nos dois modos.
 
 ---
 
-## Checklist antes de divulgar
+## Situação atual e pendências
 
-- [ ] Foto principal em `fotos/hero/` e foto do Sobre em `fotos/sobre/`
-- [ ] Fotos da galeria nas quatro pastas (ou só nas que tiver)
-- [ ] Vídeos em `src/data/videos.js` (demo reel primeiro)
-- [ ] Ficha técnica: idade, altura, manequim, calçado, idiomas, DRT (vazio = oculto)
-- [ ] `contato.whatsapp` (só números com 55 + DDD), `contato.tiktok`; conferir e-mail e Instagram
-- [ ] `seo.url` com o endereço final do site (**sem isso a prévia do link no WhatsApp pode não
-      mostrar a imagem**)
-- [ ] `modoRascunho: false`
-- [ ] Opcional: trocar `public/og.jpg` (1200×630) por uma versão com sua foto
+O site está em **modo publicação** (`modoRascunho: false`): nada vazio aparece.
+
+Já no ar: fotos (Headshots, Studio, Performance), vídeo de apresentação, monólogo, Wicked
+(Teatro, como Mágico de Oz), ficha técnica, WhatsApp, Instagram e TikTok.
+
+Pendente (cada item aparece sozinho quando for preenchido):
+
+- [ ] Manequim (`perfil.js → ficha`)
+- [ ] Idiomas (`perfil.js → ficha`)
+- [ ] DRT: trocar "Em andamento" pelo número quando o registro sair
+- [ ] E-mail profissional (`perfil.js → contato.email`)
+- [ ] Ano, local e descrição de Wicked (`trabalhos.js`)
+- [ ] Vídeos e fotos de stand-up (Stand-up e Performance)
+- [ ] Fotos lifestyle (`fotos/lifestyle/`)
+- [ ] Publicidade: quando houver campanhas reais
+- [ ] `seo.url`, se usar domínio próprio (na Vercel, o endereço `.vercel.app` já entra sozinho)
 
 ---
 
@@ -115,7 +136,9 @@ npm run preview    # testa a versão final
 2. Em **Root Directory**, escolha `site-ator`. O framework (Vite) é detectado sozinho.
 3. Clique em **Deploy**.
 
-A partir daí, todo push no GitHub republica o site sozinho. Para adicionar uma foto ou um vídeo
+A partir daí, todo push no GitHub republica o site sozinho. A prévia do link (imagem e título no
+WhatsApp) usa automaticamente o endereço de produção da Vercel; com domínio próprio, preencha
+`seo.url` em `perfil.js`. Para adicionar uma foto ou um vídeo
 basta enviar o arquivo e/ou editar o arquivo de dados, mesmo pela interface web do GitHub, sem
 instalar nada. A Vercel refaz a versão otimizada em cerca de 1 minuto.
 Domínio próprio: *Project → Settings → Domains*.

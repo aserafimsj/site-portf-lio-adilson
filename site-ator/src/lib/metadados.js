@@ -11,7 +11,9 @@ export function metadadosHtml() {
     name: 'metadados-portfolio',
     transformIndexHtml(html) {
       const { seo, contato } = perfil
-      const base = (seo.url || '').replace(/\/$/, '')
+      // Sem seo.url, usa o endereço de produção que a Vercel informa no build
+      const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL
+      const base = (seo.url || (vercel ? `https://${vercel}` : '')).replace(/\/$/, '')
       const imagem = base ? base + seo.imagemCompartilhamento : seo.imagemCompartilhamento
       const redes = [
         contato.instagram && `https://www.instagram.com/${contato.instagram}`,
